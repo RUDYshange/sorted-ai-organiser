@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorted — AI notes organiser</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">✓</span>
+      <div>
+        <h1>Sorted</h1>
+        <p class="tag">Paste messy notes. Get a summary, the to-dos, and a plan for today.</p>
+      </div>
+    </div>
+    <div class="mode" id="modeBadge" title="Change in Settings">Offline mode</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="capture" class="active">Add notes</button>
+    <button role="tab" data-tab="tasks">Tasks <span class="count" id="openCount">0</span></button>
+    <button role="tab" data-tab="plan">Plan my day</button>
+    <button role="tab" data-tab="ask">Ask my notes</button>
+    <button role="tab" data-tab="notes">Notes</button>
+    <button role="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <main>
+    <!-- Capture -->
+    <section id="tab-capture" class="panel active">
+      <div class="capture-grid">
+        <div class="card">
+          <label for="noteText" class="label">Your notes</label>
+          <textarea id="noteText" placeholder="Paste meeting notes, a voice-note transcript, a brain dump…"></textarea>
+          <div class="row">
+            <label class="inline">Note date <input type="date" id="noteDate"></label>
+            <label class="inline">Project <input type="text" id="noteProject" placeholder="optional"></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="processBtn">Make sense of it</button>
+            <select id="sampleSelect" aria-label="Load a sample">
+              <option value="">Try a sample…</option>
+            </select>
+          </div>
+          <p class="hint" id="processStatus"></p>
+        </div>
+        <div class="card" id="resultCard" hidden>
+          <div class="result-head">
+            <h2 id="resultTitle"></h2>
+            <span class="source" id="resultSource"></span>
+          </div>
+          <p id="resultSummary" class="summary"></p>
+          <h3>Action items</h3>
+          <ul id="resultActions" class="action-list"></ul>
+          <p class="hint" id="resultMerged"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasks -->
+    <section id="tab-tasks" class="panel">
+      <div class="toolbar">
+        <div class="seg" id="groupBy">
+          <button data-group="due" class="active">By due date</button>
+          <button data-group="project">By project</button>
+          <button data-group="owner">By person</button>
+        </div>
+        <input type="search" id="taskFilter" placeholder="Filter tasks…">
+        <label class="inline"><input type="checkbox" id="showDone"> Show done</label>
+      </div>
+      <div id="taskBoard" class="board"></div>
+      <p class="empty" id="tasksEmpty">No tasks yet. Add some notes first.</p>
+    </section>
+
+    <!-- Plan -->
+    <section id="tab-plan" class="panel">
+      <div class="card">
+        <div class="row">
+          <label class="inline">Hours I have today <input type="number" id="hours" min="1" max="12" value="4"></label>
+          <button id="planBtn" class="primary">Plan my day</button>
+        </div>
+        <div id="planOut"></div>
+      </div>
+    </section>
+
+    <!-- Ask -->
+    <section id="tab-ask" class="panel">
+      <div class="card">
+        <div class="row">
+          <input type="text" id="question" placeholder="e.g. What is Sipho doing? What's overdue? What did we decide about the demo?">
+          <button id="askBtn" class="primary">Ask</button>
+        </div>
+        <pre id="answer" class="answer"></pre>
+        <div id="answerSources" class="hint"></div>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section id="tab-notes" class="panel">
+      <div id="notesList"></div>
+      <p class="empty" id="notesEmpty">No notes saved yet.</p>
+    </section>
+
+    <!-- Settings -->
+    <section id="tab-settings" class="panel">
+      <div class="card narrow">
+        <h2>AI model</h2>
+        <p class="hint">Without a key the app uses its built-in offline parser. With a key it uses an AI model for better summaries and to answer questions. Your key is saved only in this browser.</p>
+        <label class="label" for="provider">Provider</label>
+        <select id="provider">
+          <option value="gemini">Google Gemini (free tier)</option>
+          <option value="openai">OpenAI-compatible (Groq, OpenRouter, Ollama…)</option>
+        </select>
+        <label class="label" for="baseUrl" id="baseUrlLabel">Base URL</label>
+        <input type="text" id="baseUrl" placeholder="https://api.groq.com/openai/v1">
+        <label class="label" for="model">Model</label>
+        <input type="text" id="model" placeholder="gemini-2.5-flash">
+        <label class="label" for="apiKey">API key</label>
+        <input type="password" id="apiKey" placeholder="Paste your key" autocomplete="off">
+        <div class="row">
+          <button id="saveSettings" class="primary">Save</button>
+          <button id="clearKey">Remove key</button>
+        </div>
+        <p class="hint" id="settingsStatus"></p>
+        <hr>
+        <h2>Your data</h2>
+        <div class="row">
+          <button id="exportBtn">Export JSON</button>
+          <label class="button">Import JSON <input type="file" id="importFile" accept="application/json" hidden></label>
+          <button id="resetBtn" class="danger">Delete everything</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="src/extract.js"></script>
+  <script src="src/organiser.js"></script>
+  <script src="src/llm.js"></script>
+  <script src="src/samples.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

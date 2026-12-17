@@ -1,0 +1,12 @@
+{
+  "name": "sorted-ai-organiser",
+  "version": "1.0.0",
+  "description": "Paste messy notes, get a summary, action items and a plan for today.",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "samples": "node scripts/build-samples.js",
+    "start": "npx --yes serve . -l 5173"
+  },
+  "license": "MIT"
+}
